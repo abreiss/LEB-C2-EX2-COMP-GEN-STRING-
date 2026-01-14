@@ -1,0 +1,19 @@
+name: 'Generate String'
+description: 'Generates a string from input or uses default'
+inputs:
+  input-string:
+    description: 'String to generate'
+    required: false
+    default: 'default-string'
+outputs:
+  result:
+    description: 'Generated string'
+    value: ${{ steps.generate.outputs.result }}
+runs:
+  using: 'composite'
+  steps:
+    - name: Generate string
+      id: generate
+      shell: bash
+      run: |
+        echo "result=${{ inputs.input-string }}" >> $GITHUB_OUTPUT
